@@ -5,19 +5,45 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
     commit-message:
       prefix: ":arrow_up:"
+    groups:
+      # minor/patch はまとめて 1 PR にする。major は個別 PR で確認する
+      npm-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: gomod
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
     commit-message:
       prefix: ":arrow_up:"
+    groups:
+      go-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
     commit-message:
       prefix: ":arrow_up:"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
